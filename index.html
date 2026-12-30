@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Darsh Shah — Software Engineer specializing in Java, Spring Boot, Go, REST APIs and microservices." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Darsh Shah | Software Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #111a2e; --panel2: #0e1729;
+      --text: #edf2fb; --muted: #a3afc2; --line: rgba(164,184,211,.16);
+      --accent: #6ee7b7; --accent2: #67b7ff; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 75% 0%, rgba(50,104,150,.17), transparent 36%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover, .textlink:hover { color: var(--accent); }
+    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 650px; display: grid; align-items: center; padding: 88px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 54px; align-items: center; }
+    .eyebrow { color: var(--accent); font-size: .82rem; text-transform: uppercase; letter-spacing: .17em; font-weight: 750; }
+    h1 { font-size: clamp(3.2rem, 7vw, 5.8rem); line-height: .99; letter-spacing: -.075em; margin: 18px 0 18px; }
+    h1 span { color: var(--accent); }
+    .role { color: #d5deec; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 600; }
+    .intro { max-width: 690px; color: var(--muted); font-size: 1.05rem; margin: 22px 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 10px; padding: 12px 18px; font-weight: 700; font-size: .92rem; border: 1px solid var(--line); transition: .2s ease; }
+    .btn.primary { background: var(--accent); color: #082018; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card { background: linear-gradient(145deg, rgba(110,231,183,.12), rgba(103,183,255,.06)), var(--panel);
+      border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.22); }
+    .terminal-top { display: flex; gap: 7px; margin-bottom: 28px; }
+    .terminal-top i { width: 9px; height: 9px; border-radius: 50%; background: #52627b; }
+    .terminal-top i:first-child { background: #ff7b72; } .terminal-top i:nth-child(2) { background: #f6c76b; } .terminal-top i:nth-child(3) { background: #6ee7b7; }
+    .code-line { color: var(--muted); font: .91rem/2.05 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .code-line b { color: var(--accent); font-weight: 500; }
+    .code-line em { color: var(--accent2); font-style: normal; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 28px; }
+    .stat { border: 1px solid var(--line); background: rgba(255,255,255,.025); padding: 15px; border-radius: 13px; }
+    .stat strong { display: block; font-size: 1.28rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: .75rem; }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--accent); font-size: .76rem; text-transform: uppercase; letter-spacing: .17em; font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; margin: 10px 0 30px; }
+    .section-lead { color: var(--muted); max-width: 760px; margin-top: -14px; }
+    .about-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 42px; align-items: start; }
+    .about-copy { color: var(--muted); font-size: 1.02rem; }
+    .focus-card, .card, .skill-card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 23px; }
+    .focus-card h3, .card h3, .skill-card h3 { margin: 0 0 12px; }
+    .focus-card p, .card p { color: var(--muted); margin: 0; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { color: #cbd8e9; background: rgba(103,183,255,.08); border: 1px solid rgba(103,183,255,.16); border-radius: 999px; padding: 6px 11px; font-size: .8rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill-card h3 { color: var(--accent); font-size: 1rem; }
+    .skill-card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .timeline { position: relative; margin-left: 8px; padding-left: 27px; border-left: 1px solid rgba(110,231,183,.4); }
+    .timeline:before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); left: -5.5px; top: 8px; box-shadow: 0 0 0 5px rgba(110,231,183,.1); }
+    .meta { color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .company { color: var(--muted); margin: 2px 0 18px; }
+    .detail-list { padding-left: 19px; color: var(--muted); }
+    .detail-list li { padding: 0 0 11px 5px; }
+    .project-card { padding: 30px; background: linear-gradient(140deg, rgba(103,183,255,.09), transparent 50%), var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+    .project-top { display: flex; justify-content: space-between; gap: 18px; align-items: start; }
+    .project-top h3 { font-size: 1.6rem; margin: 0; }
+    .project-label { color: var(--accent); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+    .project-card p { color: var(--muted); }
+    .project-card ul { color: var(--muted); padding-left: 20px; }
+    .education-card { display: flex; justify-content: space-between; gap: 25px; align-items: center; }
+    .education-card h3 { margin: 0 0 5px; font-size: 1.2rem; }
+    .education-card p { color: var(--muted); margin: 0; }
+    .cgpa { min-width: 112px; text-align: center; padding: 13px; border: 1px solid rgba(110,231,183,.35); border-radius: 14px; background: rgba(110,231,183,.07); }
+    .cgpa strong { display: block; color: var(--accent); font-size: 1.65rem; line-height: 1.2; }
+    .cgpa span { color: var(--muted); font-size: .75rem; }
+    .contact-box { background: linear-gradient(135deg, rgba(110,231,183,.1), rgba(103,183,255,.07)), var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 26px; }
+    .contact-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: rgba(5,10,20,.18); }
+    .contact-item small { display: block; color: var(--muted); margin-bottom: 3px; }
+    .contact-item a { overflow-wrap: anywhere; }
+    .contact-item a:hover { color: var(--accent); }
+    footer { padding: 28px 0; color: var(--muted); font-size: .84rem; text-align: center; }
+    .backtop { color: var(--accent); }
+    @media (max-width: 820px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 70px; }
+      .hero-card { max-width: 560px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px; background: #0b1020; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu { display: block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      section { padding: 64px 0; }
+      .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .education-card, .project-top { flex-direction: column; }
+      .cgpa { text-align: left; }
+      .contact-box, .project-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">DS<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Hello, I'm</div>
+        <h1>Darsh <span>Shah.</span></h1>
+        <div class="role">Software Engineer · Java · Spring Boot · Microservices</div>
+        <p class="intro">I build reliable backend systems, production microservices and full-stack applications. My work spans service integrations, authentication, distributed workflows and containerized deployments.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+          <a class="btn secondary" href="https://github.com/Darsh-Shah3" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Developer profile">
+        <div class="terminal-top"><i></i><i></i><i></i></div>
+        <div class="code-line"><b>const</b> developer = {</div>
+        <div class="code-line">&nbsp;&nbsp;name: <em>"Darsh Shah"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;role: <em>"Software Engineer"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;focus: <em>"Backend & Microservices"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;stack: [<em>"Java"</em>, <em>"Spring Boot"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>"Go"</em>, <em>"PostgreSQL"</em>]</div>
+        <div class="code-line">};</div>
+        <div class="stats">
+          <div class="stat"><strong>8.8</strong><span>B.E. CGPA</span></div>
+          <div class="stat"><strong>2025</strong><span>Professional experience since</span></div>
+          <div class="stat"><strong>14</strong><span>Services in OTA workflow</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-kicker">A little about me</div>
+      <h2>Building systems that work<br/>in the real world.</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Software Engineer with professional experience building and deploying production microservices and full-stack applications using Go, PostgreSQL, REST APIs and Docker, alongside hands-on Java and Spring Boot development.</p>
+          <p>Experienced in authentication workflows, service integrations, production debugging, containerized deployments and distributed systems. Built Spring Boot microservices with API Gateway, JWT/OAuth, database-per-service architecture, and observability using Prometheus and Grafana.</p>
+        </div>
+        <div class="focus-card">
+          <h3>What I focus on</h3>
+          <p>Designing maintainable backend services, integrating systems securely and improving reliability across distributed applications.</p>
+          <div class="tag-row"><span class="tag">Backend Engineering</span><span class="tag">Distributed Systems</span><span class="tag">API Design</span><span class="tag">Production Debugging</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-kicker">My toolkit</div>
+      <h2>Technical skills</h2>
+      <div class="skills-grid">
+        <article class="skill-card"><h3>Languages</h3><p>Java, Go, SQL, JavaScript, TypeScript, Python, Bash</p></article>
+        <article class="skill-card"><h3>Backend</h3><p>Spring Boot, Spring Cloud Gateway, REST APIs, Microservices, WebClient, JWT, OAuth 2.0</p></article>
+        <article class="skill-card"><h3>Databases</h3><p>PostgreSQL, MongoDB, Flyway</p></article>
+        <article class="skill-card"><h3>Frontend</h3><p>React, Next.js, Angular</p></article>
+        <article class="skill-card"><h3>DevOps & Tools</h3><p>Docker, Git, Linux, Prometheus, Grafana</p></article>
+        <article class="skill-card"><h3>Core concepts</h3><p>Distributed Systems, API Design, Authentication & Authorization, Debugging</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-kicker">Where I've worked</div>
+      <h2>Professional experience</h2>
+      <div class="timeline">
+        <div class="meta">May 2025 – Present</div>
+        <h3>Software Engineer</h3>
+        <div class="company">Ray Secure Innovation · Ahmedabad, India</div>
+        <ul class="detail-list">
+          <li>Developed and maintained production microservices and REST APIs for a hospitality internet management platform using Go, PostgreSQL, Docker and service-oriented architecture.</li>
+          <li>Designed end-to-end authentication workflows integrating REST APIs, PostgreSQL, Captive Portal and RADIUS for voucher, PMS, email, SMS and social login flows.</li>
+          <li>Built backend services for session management, quota enforcement, scheduling and high-availability replication, handling distributed service workflows using Go.</li>
+          <li>Built and maintained a Next.js/React/TypeScript administration portal integrating with backend REST services for captive portals, vouchers, policies and dashboards.</li>
+          <li>Developed an OTA update and rollback service for Linux/OpenWrt edge devices with health checks, asynchronous jobs, version tracking and automated Docker image deployment across 14 microservices.</li>
+          <li>Containerized and deployed backend services using Docker Compose and multi-architecture images; automated deployment and configuration workflows using Go, Bash and PowerShell.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-kicker">What I've built</div>
+      <h2>Featured project</h2>
+      <article class="project-card">
+        <div class="project-top">
+          <div><div class="project-label">Java · Spring Boot · Microservices</div><h3>Threadly — Microservices Platform</h3></div>
+          <a class="textlink" href="https://github.com/Darsh-Shah3" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+        </div>
+        <p>A community platform designed around independently deployable Spring Boot services, secure API access and service-level observability.</p>
+        <ul>
+          <li>Designed a Spring Boot microservices architecture with API Gateway, database-per-service PostgreSQL, Flyway migrations and Docker Compose.</li>
+          <li>Developed REST APIs for communities, feeds, nested comments, voting, notifications, media uploads and real-time messaging.</li>
+          <li>Implemented authentication and authorization using JWT, RBAC, Google OAuth and gateway-level security controls.</li>
+          <li>Implemented inter-service communication and security controls using internal service credentials, CORS, rate limiting and configurable OAuth/SMTP integrations.</li>
+          <li>Added Prometheus and Grafana monitoring for service health and application metrics across the microservices stack.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Cloud Gateway</span><span class="tag">PostgreSQL</span><span class="tag">Next.js</span><span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-kicker">Academic background</div>
+      <h2>Education</h2>
+      <article class="card education-card">
+        <div>
+          <h3>Bachelor of Engineering in Computer Science and Engineering</h3>
+          <p>LJ Institute of Engineering and Technology</p>
+          <p>2022 – 2026 · Ahmedabad, Gujarat</p>
+        </div>
+        <div class="cgpa"><strong>8.8</strong><span>CGPA</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="section-kicker">Let's connect</div>
+        <h2>Have a project or opportunity<br/>in mind?</h2>
+        <p class="section-lead">Feel free to reach out. I'm happy to connect about software engineering, backend development and microservices.</p>
+        <div class="contact-grid">
+          <div class="contact-item"><small>Email</small><a href="mailto:shahdarsh2304@gmail.com">shahdarsh2304@gmail.com</a></div>
+          <div class="contact-item"><small>Phone</small><a href="tel:+917600852311">+91 76008 52311</a></div>
+          <div class="contact-item"><small>LinkedIn</small><a href="https://linkedin.com/in/darsh-shah-745482279/" target="_blank" rel="noreferrer">linkedin.com/in/darsh-shah-745482279/ ↗</a></div>
+          <div class="contact-item"><small>GitHub</small><a href="https://github.com/Darsh-Shah3" target="_blank" rel="noreferrer">github.com/Darsh-Shah3 ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© <span id="year"></span> Darsh Shah · Designed with care. <a class="backtop" href="#home">Back to top ↑</a></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
